@@ -25,10 +25,10 @@ async function copyArticleLink() {
 </script>
 
 <svelte:head>
-  <title>The Nota Feature Guide: Rich Editor, Mermaid Diagrams, LaTeX & AI | Nota Blog</title>
+  <title>The Nota Feature Guide: Rich Editor, Mermaid Diagrams, LaTeX & On-Device AI | Nota Blog</title>
   <meta
     name="description"
-    content="A walkthrough of Nota's native writing capabilities: slash commands, KaTeX math rendering, vector diagramming, and zero-tax BYOK AI."
+    content="A walkthrough of Nota's native writing capabilities: slash commands, KaTeX math, vector diagramming, free on-device Apple Intelligence, and zero-tax BYOK AI."
   />
 </svelte:head>
 
@@ -38,7 +38,7 @@ async function copyArticleLink() {
     <span>•</span>
     <time>August 2, 2026</time>
     <span>•</span>
-    <span>7 min read</span>
+    <span>8 min read</span>
   </div>
 
   <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
@@ -46,7 +46,7 @@ async function copyArticleLink() {
   </h1>
 
   <p class="text-lg text-muted-foreground leading-relaxed">
-    An overview of Nota's native writing capabilities designed for software architects, researchers, technical writers, and thinkers.
+    An overview of Nota's native writing capabilities designed for software architects, researchers, technical writers, and thinkers—including AI that can run entirely on your Mac.
   </p>
 
   <div class="flex items-center justify-between border-y py-3 text-xs text-muted-foreground">
@@ -65,7 +65,7 @@ async function copyArticleLink() {
 
 <article class="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-foreground/90 leading-relaxed">
   <p>
-    Modern note-taking tools often force a compromise: plain-text editors that lack native formatting, or heavy cloud suites that slow down under complex documents. Nota combines an intuitive WYSIWYG writing experience with technical capabilities like inline LaTeX, code execution blocks, and Mermaid diagrams—all running on a local-first Rust engine.
+    Modern note-taking tools often force a compromise: plain-text editors that lack native formatting, or heavy cloud suites that slow down under complex documents. Nota combines an intuitive WYSIWYG writing experience with technical capabilities like inline LaTeX, code execution blocks, and Mermaid diagrams—all running on a local-first Rust engine, with AI that can run entirely on-device.
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
@@ -120,12 +120,30 @@ async function copyArticleLink() {
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
-    4. Sovereign Bring Your Own Key (BYOK) AI
+    4. Sovereign AI: Free On-Device Apple Intelligence & BYOK
   </h2>
 
   <p>
-    Instead of recurring monthly AI markups, Nota enables you to connect your personal API keys for OpenAI, Anthropic Claude, or Google Gemini. Your prompts are routed directly from your local device to the AI provider with zero intermediary logging.
+    Nota doesn't treat AI as a recurring add-on. On supported Apple Silicon Macs with Apple Intelligence enabled, the desktop app calls Apple's <strong>Foundation Models</strong> directly. Summaries, rewrites, and brainstorming run on-device for free—no API key, no subscription, and no network connection required. Larger contexts can optionally use Apple's Private Cloud Compute, with automatic fallback to the on-device model.
   </p>
+
+  <p>
+    When you need a specific model, Nota also supports <strong>Bring Your Own Key (BYOK)</strong>. Connect your personal API keys for OpenAI, Anthropic Claude, or Google Gemini, and your prompts are routed directly from your local device to the AI provider with zero intermediary logging.
+  </p>
+
+  <div class="grid gap-4 sm:grid-cols-2 my-6">
+    <Card.Root class="p-5 border-emerald-500/30 bg-emerald-500/5">
+      <div class="text-xs text-muted-foreground font-medium">Apple Intelligence</div>
+      <div class="text-xl font-bold text-foreground mt-1">Free & On-Device</div>
+      <div class="text-xs text-muted-foreground mt-1">No keys, no subscription, and prompts stay on your Mac. Available on supported Apple Silicon Macs.</div>
+    </Card.Root>
+
+    <Card.Root class="p-5">
+      <div class="text-xs text-muted-foreground font-medium">BYOK</div>
+      <div class="text-xl font-bold text-foreground mt-1">At-Cost Model Choice</div>
+      <div class="text-xs text-muted-foreground mt-1">Bring a key for OpenAI, Anthropic, or Google and pay only for the tokens you use.</div>
+    </Card.Root>
+  </div>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
     5. Clean Export & Zero Lock-in

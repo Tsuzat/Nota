@@ -39,7 +39,7 @@ export interface EmojiItem {
     emojis = await getEmojis();
     categories = Object.keys(emojis);
     if (!categories.includes(selectedCategory)) {
-      selectedCategory = categories[0];
+      selectedCategory = categories[0] ?? "Smileys & Emotion";
     }
   });
 
@@ -71,6 +71,10 @@ export interface EmojiItem {
 
   let { searchTerm = $bindable(""), onSelect }: Props = $props();
 
+  // Intentionally non-reactive: this is a memoization cache that is read and
+  // written from inside the `filteredEmojis` derived, so making it reactive
+  // would invalidate that derived while it is computing.
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
   const filteredEmojiCache = new Map<string, EmojiItem[]>();
   const MAX_CACHE_SIZE = 50;
 
@@ -153,7 +157,7 @@ export interface EmojiItem {
   const filteredEmojis = $derived(
     emojis && categories.length > 0
       ? applyFilters(
-          emojis[selectedCategory],
+          emojis[selectedCategory] ?? [],
           debouncedSearchTerm,
           activeSkinTone,
         )
@@ -164,7 +168,7 @@ export interface EmojiItem {
     if (!emojis) return "";
     const allEmojis = Object.values(emojis).flat();
     const randomIndex = Math.floor(Math.random() * allEmojis.length);
-    return allEmojis[randomIndex].emoji;
+    return allEmojis[randomIndex]?.emoji || "😂";
   }
 
   let scrollContainer = $state<HTMLElement | null>(null);

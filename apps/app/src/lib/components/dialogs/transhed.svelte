@@ -18,6 +18,7 @@ export const openTrash = () => {
   } from "@nota/ui/shadcn/dialog/index.ts";
   import { Button, buttonVariants } from "@nota/ui/shadcn/button/index.ts";
   import { getNotesContext } from "#lib/data/notes.svelte.ts";
+  import type { NoteMeta } from "#lib/data/types.ts";
   import { openDeleteConfirmation } from "@nota/ui/custom/dialogs/confirm-delete.svelte";
   import Trash2 from "@lucide/svelte/icons/trash-2";
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
@@ -26,7 +27,7 @@ export const openTrash = () => {
   const notesCtx = getNotesContext();
   const trashedNotes = $derived(notesCtx.list.filter((note) => note.trashedAt));
 
-  async function handleRestore(note: any) {
+  async function handleRestore(note: NoteMeta) {
     try {
       await notesCtx.updateMeta(note.id, { trashedAt: null });
     } catch (e) {
@@ -34,7 +35,7 @@ export const openTrash = () => {
     }
   }
 
-  function handleDelete(note: any) {
+  function handleDelete(note: NoteMeta) {
     openDeleteConfirmation({
       title: "Delete Permanently",
       description: `Are you sure you want to permanently delete "${note.name}"? This action cannot be undone.`,

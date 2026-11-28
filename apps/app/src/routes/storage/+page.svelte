@@ -371,9 +371,12 @@ async function openMedia(item: UnifiedAssetItem) {
 			} else {
 				throw new Error("Could not locate file path on disk");
 			}
-		} catch (err: any) {
+		} catch (err) {
 			console.error("[Storage] Failed to open local file:", err);
-			toast.error("Failed to open file: " + (err?.message || err));
+			toast.error(
+				"Failed to open file: " +
+					(err instanceof Error ? err.message : String(err)),
+			);
 		}
 	}
 }
@@ -391,8 +394,8 @@ function confirmDeleteAsset(item: UnifiedAssetItem) {
 				await storageManager.deleteAsset(item.id, item.isCloud);
 				toast.success("File deleted successfully");
 				invalidateAndReload();
-			} catch (e: any) {
-				toast.error(e?.message || "Failed to delete file");
+			} catch (e) {
+				toast.error(e instanceof Error ? e.message : "Failed to delete file");
 			}
 		},
 	});
@@ -411,8 +414,10 @@ function confirmDeleteSnapshot(item: UnifiedSnapshotItem) {
 				await snapshotsManager.deleteSnapshot(item.id, item.isCloud);
 				toast.success("Snapshot deleted successfully");
 				invalidateAndReload();
-			} catch (e: any) {
-				toast.error(e?.message || "Failed to delete snapshot");
+			} catch (e) {
+				toast.error(
+					e instanceof Error ? e.message : "Failed to delete snapshot",
+				);
 			}
 		},
 	});

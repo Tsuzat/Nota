@@ -12,7 +12,7 @@ import Sun from "@lucide/svelte/icons/sun";
 import { getHTMLBody, mode, toast, toggleMode } from "@nota/ui";
 import * as Avatar from "@nota/ui/shadcn/avatar/index.js";
 import { Button } from "@nota/ui/shadcn/button/index.js";
-import { onDestroy, onMount } from "svelte";
+import { onMount } from "svelte";
 import { PUBLIC_NOTA_APP_URL } from "$app/env/public";
 
 // Import styles (including KaTeX & blog typography)
@@ -24,7 +24,6 @@ let { data } = $props();
 
 const note = $derived(data.note);
 
-let showStickyTitle = $state(false);
 let copied = $state(false);
 let articleElement = $state<HTMLElement | null>(null);
 let toc = $state<{ id: string; text: string; level: number }[]>([]);
@@ -85,11 +84,6 @@ const authorInitials = $derived(
 		: "N",
 );
 
-function handleScroll() {
-	if (!isBrowser) return;
-	showStickyTitle = window.scrollY > 280;
-}
-
 function handleCopyLink() {
 	if (!isBrowser) return;
 	navigator.clipboard.writeText(window.location.href);
@@ -145,6 +139,7 @@ async function setupArticleEnhancements() {
 	);
 	if (hasUnrendered) {
 		try {
+			// eslint-disable-next-line svelte/no-dom-manipulating -- progressive enhancement of the rendered article HTML
 			articleElement.innerHTML = await getHTMLBody(articleElement.innerHTML);
 		} catch (e) {
 			console.error("Failed to process article content:", e);
@@ -200,15 +195,7 @@ async function setupArticleEnhancements() {
 }
 
 onMount(() => {
-	window.addEventListener("scroll", handleScroll, { passive: true });
-	handleScroll();
 	setupArticleEnhancements();
-});
-
-onDestroy(() => {
-	if (isBrowser) {
-		window.removeEventListener("scroll", handleScroll);
-	}
 });
 
 // Re-render mermaid when theme changes
@@ -371,6 +358,7 @@ $effect(() => {
         bind:this={articleElement}
         class="article-content prose dark:prose-invert max-w-none text-foreground leading-relaxed"
       >
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- note content is trusted published HTML -->
         {@html note.contentHtml}
       </div>
 
@@ -478,7 +466,7 @@ $effect(() => {
               On this page
             </h4>
             <nav class="flex flex-col space-y-2.5 text-sm">
-              {#each toc as item}
+              {#each toc as item (item.id)}
                 <a
                   href="#{item.id}"
                   class="text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-md px-1.5 py-1 -ml-1.5 transition-colors line-clamp-2 leading-tight"

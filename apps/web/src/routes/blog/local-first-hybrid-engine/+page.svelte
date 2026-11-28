@@ -28,7 +28,7 @@ async function copyArticleLink() {
   <title>Local-First Without the Complexity: Inside Nota's Hybrid Engine | Nota Blog</title>
   <meta
     name="description"
-    content="How Nota reconciles device-local SQLite storage with seamless real-time cloud collaboration without manual Git setup."
+    content="How Nota reconciles device-local SQLite storage with seamless real-time cloud collaboration and private, free on-device Apple Intelligence."
   />
 </svelte:head>
 
@@ -38,7 +38,7 @@ async function copyArticleLink() {
     <span>•</span>
     <time>July 2, 2026</time>
     <span>•</span>
-    <span>6 min read</span>
+    <span>7 min read</span>
   </div>
 
   <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
@@ -46,7 +46,7 @@ async function copyArticleLink() {
   </h1>
 
   <p class="text-lg text-muted-foreground leading-relaxed">
-    How we engineered local SQLite storage and real-time collaboration into a unified workspace without requiring custom Git hooks or paid sync add-ons.
+    How we engineered local SQLite storage, real-time collaboration, and on-device AI into a unified workspace without requiring custom Git hooks or paid sync add-ons.
   </p>
 
   <div class="flex items-center justify-between border-y py-3 text-xs text-muted-foreground">
@@ -102,6 +102,18 @@ async function copyArticleLink() {
       <div class="text-xs text-muted-foreground mt-1">Real-time collaboration with automatic local snapshot redundancy.</div>
     </Card.Root>
   </div>
+
+  <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
+    AI Without the Cloud
+  </h2>
+
+  <p>
+    Local-first shouldn't stop at storage. On supported Apple Silicon Macs with Apple Intelligence enabled, Nota's desktop app calls Apple's <strong>Foundation Models</strong> directly. Summaries, rewrites, and other AI actions run on-device for free—no API key, no subscription, and no network connection required. Your note content never has to leave the machine.
+  </p>
+
+  <p>
+    For longer documents, Nota can optionally use Apple's <strong>Private Cloud Compute</strong>, which processes requests on Apple Silicon servers with end-to-end encryption and falls back to the on-device model when unavailable. If you prefer a third-party model, BYOK connections send prompts directly to your chosen provider rather than through Nota.
+  </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
     Snapshot Recovery

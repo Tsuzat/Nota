@@ -1,3 +1,5 @@
+import type { Component } from "svelte";
+
 export interface IconData {
 	iconType: "emoji" | "lucide" | "url";
 	iconData: string;
@@ -8,12 +10,12 @@ export const getIconData = (icon: string): IconData => {
 		case "emoji":
 			return {
 				iconType: "emoji",
-				iconData: icon.split(":")[1],
+				iconData: icon.split(":")[1] ?? "😊",
 			};
 		case "lucide":
 			return {
 				iconType: "lucide",
-				iconData: icon.split(":")[1],
+				iconData: icon.split(":")[1] ?? "file-text",
 			};
 		case "url":
 			return {
@@ -31,7 +33,7 @@ export const getIconData = (icon: string): IconData => {
 import type { Emojis } from "./emoji-picker.svelte";
 
 // Global cache for loaded Lucide components to prevent duplicate fetching
-export const lucideComponentCache = new Map<string, any>();
+export const lucideComponentCache = new Map<string, Component>();
 
 // Global cache for the emojis JSON
 let cachedEmojis: Emojis | null = null;

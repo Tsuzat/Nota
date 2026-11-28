@@ -68,7 +68,7 @@ const setupEditor = async (id: string) => {
 	ydoc = y;
 	provider = p;
 
-	provider.on("status", (event: any) => {
+	provider.on("status", (event: { status: string }) => {
 		connectionStatus = event.status;
 	});
 

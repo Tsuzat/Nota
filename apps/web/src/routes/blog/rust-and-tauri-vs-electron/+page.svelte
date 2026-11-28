@@ -28,7 +28,7 @@ async function copyArticleLink() {
   <title>Why We Built Nota with Rust & Tauri Instead of Electron | Nota Blog</title>
   <meta
     name="description"
-    content="How native webviews and Rust-powered storage reduced memory usage by 80% and achieved instant cold start times."
+    content="How native webviews, Rust-powered storage, and direct macOS Foundation Models access reduced memory usage by 80% and enabled free on-device Apple Intelligence."
   />
 </svelte:head>
 
@@ -38,7 +38,7 @@ async function copyArticleLink() {
     <span>•</span>
     <time>July 24, 2026</time>
     <span>•</span>
-    <span>6 min read</span>
+    <span>7 min read</span>
   </div>
 
   <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
@@ -46,7 +46,7 @@ async function copyArticleLink() {
   </h1>
 
   <p class="text-lg text-muted-foreground leading-relaxed">
-    When we started designing a modern note-taking client, our hardest engineering constraint was simple: it must open faster than your thoughts can escape.
+    When we started designing a modern note-taking client, our hardest engineering constraint was simple: it must open faster than your thoughts can escape—and keep those thoughts private, even when AI is involved.
   </p>
 
   <div class="flex items-center justify-between border-y py-3 text-xs text-muted-foreground">
@@ -110,12 +110,25 @@ async function copyArticleLink() {
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
+    Native AI Access
+  </h2>
+
+  <p>
+    A native shell also changes what AI can do. On supported Apple Silicon Macs with Apple Intelligence enabled, Nota bridges directly to Apple's <strong>Foundation Models</strong>. Summaries and rewrites run on-device, for free, with no API key or subscription—and no note content leaves the Mac. Larger contexts can optionally use Apple's Private Cloud Compute, with automatic fallback to the local model.
+  </p>
+
+  <p>
+    For OpenAI, Anthropic, and Google models, Nota's BYOK mode connects directly to the provider. You choose the model and pay only for the tokens you use, without routing your writing through an intermediary AI subscription.
+  </p>
+
+  <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
     Key Architectural Advantages
   </h2>
 
   <ul class="space-y-2 list-disc pl-5">
     <li><strong>80% reduction in average RAM usage:</strong> ~45 MB vs ~400 MB in comparable tools.</li>
     <li><strong>Sub-50ms cold start execution:</strong> rivaling native utilities like Apple Notes.</li>
+    <li><strong>Native on-device AI:</strong> free Apple Intelligence on supported Macs, with no extra runtime or cloud dependency.</li>
     <li><strong>Zero cross-platform compromises:</strong> maintaining identical rich Tiptap formatting across desktop and web browser instances.</li>
   </ul>
 </article>

@@ -20,7 +20,7 @@ const featuredArticle: BlogPost = {
 	title:
 		"Nota vs. Notion vs. Obsidian vs. Evernote: The 2026 Note-Taking Showdown",
 	excerpt:
-		"An architectural and workflow comparison exploring why modern thinkers and developers are switching to a lightweight, local-first engine with native Rust performance.",
+		"An architectural and workflow comparison exploring why modern thinkers and developers are switching to a lightweight, local-first engine with native Rust performance, free on-device Apple Intelligence, and at-cost BYOK AI.",
 	category: "Comparison",
 	readTime: "8 min read",
 	date: "August 1, 2026",
@@ -32,36 +32,36 @@ const articles: BlogPost[] = [
 		title:
 			"The Nota Feature Guide: Rich Editor, Mermaid Diagrams, LaTeX & Sovereign AI",
 		excerpt:
-			"A walkthrough of Nota's native writing capabilities: slash commands, KaTeX math rendering, vector diagramming, and zero-tax BYOK AI.",
+			"A walkthrough of Nota's native writing capabilities: slash commands, KaTeX math, vector diagramming, free on-device Apple Intelligence, and zero-tax BYOK AI.",
 		category: "Product",
-		readTime: "7 min read",
+		readTime: "8 min read",
 		date: "August 2, 2026",
 	},
 	{
 		slug: resolve("/blog/rust-and-tauri-vs-electron"),
 		title: "Why We Built Nota with Rust and Tauri Instead of Electron",
 		excerpt:
-			"How native webviews and Rust-powered storage reduced memory usage by 80% and achieved instant cold start times.",
+			"How native webviews, Rust-powered storage, and direct macOS Foundation Models access reduced memory usage by 80% and enabled free on-device AI.",
 		category: "Engineering",
-		readTime: "6 min read",
+		readTime: "7 min read",
 		date: "July 24, 2026",
 	},
 	{
 		slug: resolve("/blog/byok-ai-note-taking"),
-		title: "Bring Your Own Key (BYOK): The Case for At-Cost AI Note-Taking",
+		title: "Bring Your Own Key (BYOK) & Free On-Device AI: At-Cost Note-Taking",
 		excerpt:
-			"Why recurring $10/month AI subscription markups are unnecessary, and how connecting direct API keys provides private AI at wholesale token cost.",
+			"Why recurring AI subscriptions are unnecessary—and how free Apple Intelligence on macOS and direct API keys keep writing private and affordable.",
 		category: "AI & Privacy",
-		readTime: "5 min read",
+		readTime: "6 min read",
 		date: "July 15, 2026",
 	},
 	{
 		slug: resolve("/blog/local-first-hybrid-engine"),
 		title: "Local-First Without the Complexity: Inside Nota's Hybrid Engine",
 		excerpt:
-			"How Nota reconciles device-local SQLite storage with seamless real-time cloud collaboration without manual Git setup.",
+			"How Nota reconciles device-local SQLite storage with seamless real-time cloud collaboration and private, free on-device Apple Intelligence.",
 		category: "Architecture",
-		readTime: "6 min read",
+		readTime: "7 min read",
 		date: "July 2, 2026",
 	},
 ];
@@ -87,7 +87,7 @@ const displayedArticles = $derived(
   <title>Blog & Insights | Nota</title>
   <meta
     name="description"
-    content="Engineering deep dives, architecture notes, and product updates from the Nota team."
+    content="Engineering deep dives, architecture notes, and product updates from the Nota team—covering local-first design, on-device AI, and modern note-taking workflows."
   />
 </svelte:head>
 
@@ -97,7 +97,7 @@ const displayedArticles = $derived(
     Nota Blog
   </h1>
   <p class="text-base text-muted-foreground max-w-2xl">
-    Engineering deep dives, product updates, and articles on local-first architecture and modern note-taking workflows.
+    Engineering deep dives, product updates, and articles on local-first architecture, on-device AI, and modern note-taking workflows.
   </p>
 </div>
 

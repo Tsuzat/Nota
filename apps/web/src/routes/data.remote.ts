@@ -9,6 +9,16 @@ interface ReleaseAsset {
 
 type OSType = "mac" | "windows" | "linux";
 
+interface GitHubRelease {
+	tag_name: string;
+	name: string;
+	published_at: string;
+	assets: {
+		name: string;
+		browser_download_url: string;
+	}[];
+}
+
 export const getArtefacts = query(async () => {
 	console.log(
 		"[data.remote.ts] getArtefacts called. Checking GITHUB_API_TOKEN...",
@@ -41,7 +51,7 @@ export const getArtefacts = query(async () => {
 			throw new Error(`GitHub API error: ${res.status}`);
 		}
 
-		const release = (await res.json()) as any;
+		const release = (await res.json()) as GitHubRelease;
 		console.log(
 			`[data.remote.ts] Successfully parsed JSON. Release tag: ${release?.tag_name}, Assets count: ${release?.assets?.length}`,
 		);

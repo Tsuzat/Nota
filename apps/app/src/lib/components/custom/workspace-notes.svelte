@@ -194,7 +194,6 @@ function deleteNote(note: NoteMeta) {
 					{#if workspace}
 						<div class="group/icon relative shrink-0">
 							<IconPicker
-								icon={workspace.icon ?? "lucide:folder"}
 								onSelect={updateWorkspaceIcon}
 								side="bottom"
 							>

@@ -177,9 +177,9 @@ const handlePasskeySignIn = async () => {
 		} else if (res?.data) {
 			window.location.href = callbackURL;
 		}
-	} catch (err: any) {
-		const errName = err?.name || "";
-		const errMsg = err?.message || "";
+	} catch (err) {
+		const errName = err instanceof Error ? err.name : "";
+		const errMsg = err instanceof Error ? err.message : "";
 		if (
 			errName !== "NotAllowedError" &&
 			errName !== "AbortError" &&
@@ -250,10 +250,10 @@ const handleSignIn = async (provider: "google" | "github" | "email") => {
 					`Failed to sign in with ${provider === "google" ? "Google" : "GitHub"}. Please try again.`,
 			);
 		}
-	} catch (err: any) {
+	} catch (err) {
 		console.error(`Sign in with ${provider} failed:`, err);
 		toast.error(
-			err?.message ||
+			(err instanceof Error ? err.message : "") ||
 				`An unexpected error occurred while signing in with ${provider === "google" ? "Google" : "GitHub"}.`,
 		);
 	} finally {

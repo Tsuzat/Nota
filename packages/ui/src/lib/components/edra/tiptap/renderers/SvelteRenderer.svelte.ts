@@ -18,8 +18,8 @@ export class SvelteRenderer {
 
 	el: Element | null = null;
 
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	constructor(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		component: Component<any>,
 		{ props = {} }: SvelteRendererOptions = {},
 	) {

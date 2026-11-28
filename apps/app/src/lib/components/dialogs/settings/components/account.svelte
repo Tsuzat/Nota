@@ -3,7 +3,6 @@ import CloudSync from "@lucide/svelte/icons/cloud-sync";
 import LogOut from "@lucide/svelte/icons/log-out";
 import Sparkles from "@lucide/svelte/icons/sparkles";
 import User from "@lucide/svelte/icons/user";
-import { toast } from "@nota/ui";
 import * as Avatar from "@nota/ui/shadcn/avatar/index.ts";
 import { Badge } from "@nota/ui/shadcn/badge/index.ts";
 import { Button } from "@nota/ui/shadcn/button/index.ts";
@@ -14,10 +13,6 @@ import { PUBLIC_NOTA_URL } from "$app/env/public";
 
 const user = $derived(getAuthSession().data?.user);
 const userQuota = getUserQuota();
-
-async function handleDeleteUser() {
-	toast.warning("Account deletion will be available soon in account dashboard");
-}
 </script>
 
 <div class="w-full max-w-xl mx-auto space-y-5 pb-8">
@@ -68,7 +63,7 @@ async function handleDeleteUser() {
               class="flex items-center gap-1.5 text-xs text-muted-foreground pt-0.5"
             >
               <Sparkles class="size-3.5 text-amber-500" />
-              <span>${(userQuota.data.aiCreditBalanceCents / 100).toFixed(2)} Available</span>
+              <span>${((userQuota.data.aiCreditBalanceCents as unknown as number) / 100).toFixed(2)} Available</span>
             </div>
             <Button
               variant="link"

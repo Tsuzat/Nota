@@ -135,10 +135,13 @@ async function handleCheckForUpdates() {
 		} else {
 			updateStatus = "up-to-date";
 		}
-	} catch (err: any) {
+	} catch (err) {
 		console.warn("[About] Update check failed:", err);
 		updateStatus = "error";
-		updateErrorMsg = err?.message || "Could not check for updates at this time.";
+		updateErrorMsg =
+			err instanceof Error
+				? err.message
+				: "Could not check for updates at this time.";
 	}
 }
 

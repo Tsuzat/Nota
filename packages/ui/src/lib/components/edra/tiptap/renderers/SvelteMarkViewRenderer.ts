@@ -15,8 +15,8 @@ export interface SvelteMarkViewRendererOptions extends MarkViewRendererOptions {
 	attrs?: { [key: string]: string };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 class SvelteMarkView extends MarkView<
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	Component<any>,
 	SvelteMarkViewRendererOptions
 > {

@@ -3,6 +3,7 @@ import {
 	getLocalAssets as getLocalAssetsDb,
 } from "@nota/db-local/data/assets";
 import { getWorkspaceSnapshots as getLocalWorkspaceSnapshotsDb } from "@nota/db-local/data/note_snapshot";
+import { SvelteDate } from "svelte/reactivity";
 import { client, orpc, queryClient } from "#lib/orpc.ts";
 import { ISDESKTOP } from "#lib/utils.ts";
 
@@ -69,7 +70,7 @@ export class StorageManager {
 			return {
 				items: res.items.map((item) => ({
 					...item,
-					createdAt: new Date(item.createdAt),
+					createdAt: new SvelteDate(item.createdAt),
 					isCloud: true,
 				})),
 				total: res.total,
@@ -95,7 +96,7 @@ export class StorageManager {
 		return {
 			items: res.items.map((item) => ({
 				...item,
-				createdAt: new Date(item.createdAt),
+				createdAt: new SvelteDate(item.createdAt),
 				isCloud: false,
 			})),
 			total: res.total,
@@ -115,7 +116,7 @@ export class StorageManager {
 					? {
 							...res.quota,
 							aiCreditBalanceCents: Number(res.quota.aiCreditBalanceCents),
-							updatedAt: new Date(res.quota.updatedAt),
+							updatedAt: new SvelteDate(res.quota.updatedAt),
 						}
 					: undefined,
 			};

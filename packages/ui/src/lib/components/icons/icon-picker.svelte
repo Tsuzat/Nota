@@ -8,7 +8,6 @@ import LucidePicker from "./lucide-picker.svelte";
 
 interface Props {
 	open?: boolean;
-	icon?: string;
 	onSelect?: (icon: string) => void;
 	onClose?: () => void;
 	side?: "left" | "right" | "top" | "bottom" | undefined;
@@ -17,7 +16,6 @@ interface Props {
 
 let {
 	open = $bindable(false),
-	icon = $bindable(),
 	onSelect,
 	onClose,
 	side,

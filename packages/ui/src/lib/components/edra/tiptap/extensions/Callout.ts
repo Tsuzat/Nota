@@ -1,4 +1,9 @@
 import {
+	type JSONContent,
+	type MarkdownLexerConfiguration,
+	type MarkdownParseHelpers,
+	type MarkdownRendererHelpers,
+	type MarkdownToken,
 	mergeAttributes,
 	Node,
 	type NodeViewProps,
@@ -40,7 +45,11 @@ export const Callout = (component: Component<NodeViewProps>) =>
 				return src.indexOf("$");
 			},
 
-			tokenize: (src: string, tokens: any, lexer: any) => {
+			tokenize: (
+				src: string,
+				_tokens: MarkdownToken[],
+				lexer: MarkdownLexerConfiguration,
+			) => {
 				// Match $callout[emoji]\ncontent\n$
 				const match = /^\$callout\s*(.*)?\n([\s\S]*?)\n\$/.exec(src);
 
@@ -53,12 +62,12 @@ export const Callout = (component: Component<NodeViewProps>) =>
 					raw: match[0],
 					emoji: match[1]?.trim() || "💡",
 					text: match[2],
-					tokens: lexer.blockTokens(match[2]),
+					tokens: lexer.blockTokens(match[2] ?? ""),
 				};
 			},
 		},
 
-		parseMarkdown: (token: any, helpers: any) => {
+		parseMarkdown: (token: MarkdownToken, helpers: MarkdownParseHelpers) => {
 			return {
 				type: "callout",
 				attrs: {
@@ -68,7 +77,7 @@ export const Callout = (component: Component<NodeViewProps>) =>
 			};
 		},
 
-		renderMarkdown: (node: any, helpers: any) => {
+		renderMarkdown: (node: JSONContent, helpers: MarkdownRendererHelpers) => {
 			const content = helpers.renderChildren(node);
 			const emoji = node.attrs?.emoji || "💡";
 			return `$callout${emoji}\n${content}\n$\n\n`;

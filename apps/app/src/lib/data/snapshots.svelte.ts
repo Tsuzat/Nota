@@ -7,6 +7,7 @@ import {
 import { getNotesContent, saveNotesContent } from "@nota/db-local/data/notes";
 import type { Content } from "@nota/ui/edra/tiptap/index.js";
 import { invoke } from "@tauri-apps/api/core";
+import { SvelteDate } from "svelte/reactivity";
 import { client, orpc, queryClient } from "#lib/orpc.ts";
 import { ISDESKTOP } from "#lib/utils.ts";
 
@@ -51,7 +52,7 @@ export class SnapshotsManager {
 			return {
 				items: res.items.map((item) => ({
 					...item,
-					createdAt: new Date(item.createdAt),
+					createdAt: new SvelteDate(item.createdAt),
 					isCloud: true,
 				})),
 				total: res.total,
@@ -69,7 +70,7 @@ export class SnapshotsManager {
 		return {
 			items: res.items.map((item) => ({
 				...item,
-				createdAt: new Date(item.createdAt),
+				createdAt: new SvelteDate(item.createdAt),
 				isCloud: false,
 			})),
 			total: res.total,
@@ -143,7 +144,7 @@ export class SnapshotsManager {
 			contentCompressed: buffer,
 			contentHash,
 			size: buffer.byteLength,
-			createdAt: new Date(),
+			createdAt: new SvelteDate(),
 		});
 	}
 
@@ -196,7 +197,7 @@ export class SnapshotsManager {
 					contentCompressed: buffer,
 					contentHash,
 					size: buffer.byteLength,
-					createdAt: new Date(),
+					createdAt: new SvelteDate(),
 				});
 			} catch (e) {
 				console.warn("Failed to create local auto-restore point:", e);

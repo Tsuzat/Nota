@@ -90,9 +90,11 @@ const handleSubmit = async (e?: SubmitEvent) => {
 				toast.success("Password reset link sent to your email.");
 			}
 		}
-	} catch (err: any) {
+	} catch (err) {
 		console.error("Password reset error:", err);
-		toast.error(err?.message || "An unexpected error occurred.");
+		toast.error(
+			err instanceof Error ? err.message : "An unexpected error occurred.",
+		);
 	} finally {
 		loading = false;
 	}

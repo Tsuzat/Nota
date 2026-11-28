@@ -53,8 +53,6 @@ let {
 
 const noteCtx = getNotesContext();
 
-let fileInput: HTMLInputElement;
-
 // Star status derived from note
 let isStarred = $derived(Boolean(note.starred));
 
@@ -233,8 +231,8 @@ const handleTakeSnapshot = async () => {
 			"Manual Snapshot",
 		);
 		toast.success("Manual snapshot created");
-	} catch (e: any) {
-		toast.error(e?.message || "Failed to create snapshot");
+	} catch (e) {
+		toast.error(e instanceof Error ? e.message : "Failed to create snapshot");
 	}
 };
 

@@ -3,7 +3,6 @@ import { onMount, type Snippet } from "svelte";
 import { isSignedIn } from "#lib/auth-session.svelte.ts";
 import { setNotesContext } from "#lib/data/notes.svelte.ts";
 import { setWorkspaceContext } from "#lib/data/workspace.svelte.ts";
-import { orpc, queryClient } from "#lib/orpc.ts";
 
 const { children }: { children?: Snippet<[]> } = $props();
 

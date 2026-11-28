@@ -88,7 +88,7 @@ export const createEditor = (props?: EdraEditorProps) =>
 					if (typeof window !== "undefined") {
 						return document.getElementById("editor-scroll-container") || window;
 					}
-					return undefined as any; // Type workaround for SSR
+					return undefined as unknown as HTMLElement; // Type workaround for SSR
 				},
 				onUpdate: (indexes) => {
 					setTocItems(indexes);

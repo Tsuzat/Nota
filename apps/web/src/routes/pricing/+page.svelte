@@ -178,7 +178,7 @@ const features = [
                 >Pay-as-you-go, from $5</td
               >
             </tr>
-            {#each features as feature}
+            {#each features as feature (feature.name)}
               <tr
                 class="group hover:bg-muted/30 transition-colors duration-300"
               >

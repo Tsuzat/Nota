@@ -84,7 +84,7 @@ export const openCreateNotes = (pNoteId?: string) => {
       });
       open = false;
       resetForm();
-    } catch (e: any) {
+    } catch (e) {
       const msg = e instanceof Error ? e.message : "Failed to create note";
       err = msg;
       toast.error(msg);
@@ -108,7 +108,6 @@ export const openCreateNotes = (pNoteId?: string) => {
       <!-- Header Area: Icon Picker and Star Toggle -->
       <div class="flex items-center justify-between">
         <IconPicker
-          bind:icon={selectedIcon}
           onSelect={(icon) => {
             selectedIcon = icon;
           }}

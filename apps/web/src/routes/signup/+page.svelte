@@ -8,7 +8,6 @@ import { Badge } from "@nota/ui/shadcn/badge/index.js";
 import { Button } from "@nota/ui/shadcn/button/index.js";
 import { Input } from "@nota/ui/shadcn/input/index.js";
 import { Label } from "@nota/ui/shadcn/label/index.js";
-import { Toaster } from "@nota/ui/shadcn/sonner/index.js";
 import { cn } from "@nota/ui/utils";
 import { onMount } from "svelte";
 import { Turnstile } from "svelte-turnstile";
@@ -175,10 +174,10 @@ const handleSignUp = async (provider: "google" | "github" | "email") => {
 					`Failed to sign up with ${provider === "google" ? "Google" : "GitHub"}. Please try again.`,
 			);
 		}
-	} catch (err: any) {
+	} catch (err) {
 		console.error(`Sign up with ${provider} failed:`, err);
 		toast.error(
-			err?.message ||
+			(err instanceof Error ? err.message : "") ||
 				`An unexpected error occurred while signing up with ${provider === "google" ? "Google" : "GitHub"}.`,
 		);
 	} finally {

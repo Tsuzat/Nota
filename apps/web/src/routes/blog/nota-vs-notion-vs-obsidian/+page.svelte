@@ -68,8 +68,15 @@ const comparisonRows = [
 		evernote: "Paid Plan Required",
 	},
 	{
+		feature: "On-Device AI",
+		nota: "Free Apple Intelligence (macOS)",
+		notion: "Cloud Only",
+		obsidian: "Plugins (Local/Cloud)",
+		evernote: "Cloud Only",
+	},
+	{
 		feature: "AI Integration Model",
-		nota: "BYOK (At-cost tokens) + Pro Credits",
+		nota: "Free Apple Intelligence + BYOK + Pro Credits",
 		notion: "$120/yr Add-on Subscription",
 		obsidian: "Third-party Plugin Setup",
 		evernote: "Top-tier Plan Only",
@@ -95,7 +102,7 @@ const comparisonRows = [
   <title>Nota vs. Notion vs. Obsidian vs. Evernote: The 2026 Showdown</title>
   <meta
     name="description"
-    content="An architectural and workflow comparison evaluating speed, memory efficiency, local-first storage, AI pricing, and collaboration."
+    content="An architectural and workflow comparison evaluating speed, memory efficiency, local-first storage, free on-device AI, pricing, and collaboration."
   />
 </svelte:head>
 
@@ -201,7 +208,7 @@ const comparisonRows = [
   </div>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
-    AI Integration: BYOK vs. Monthly Subscriptions
+    AI Integration: On-Device, BYOK, or Monthly Subscriptions
   </h2>
 
   <p>
@@ -209,7 +216,11 @@ const comparisonRows = [
   </p>
 
   <p>
-    Nota supports a <strong>Bring Your Own Key (BYOK)</strong> model. You can enter your personal API key for OpenAI (GPT-4o), Anthropic (Claude 3.5), or Google (Gemini) directly in the desktop app. Prompts are transmitted directly from your device to the model provider with zero intermediary logging, allowing you to pay exact at-cost rates.
+    Nota starts at <strong>free on-device AI</strong>. On supported Apple Silicon Macs with Apple Intelligence enabled, Nota calls Apple's Foundation Models directly from the desktop app. Prompts and note content stay on your Mac, no API key or subscription is required, and AI assistance keeps working offline. Larger contexts can optionally use Apple's Private Cloud Compute, which automatically falls back to the local model when unavailable.
+  </p>
+
+  <p>
+    When you want a specific model or more control, Nota supports a <strong>Bring Your Own Key (BYOK)</strong> model. You can enter your personal API key for OpenAI (GPT-4o), Anthropic (Claude 3.5), or Google (Gemini) directly in the desktop app. Prompts are transmitted directly from your device to the model provider with zero intermediary logging, allowing you to pay exact at-cost rates.
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
@@ -227,7 +238,7 @@ const comparisonRows = [
   <ul class="space-y-2 list-disc pl-5">
     <li><strong>Choose Notion</strong> if your primary requirement is large-team project management with extensive relational databases and project boards.</li>
     <li><strong>Choose Obsidian</strong> if you want complete control over a folder of plaintext files and prefer manually configuring community plugins.</li>
-    <li><strong>Choose Nota</strong> if you want a fast native desktop application, local-first offline storage by default, out-of-the-box rich editing with LaTeX and diagrams, and flexible at-cost AI integration.</li>
+    <li><strong>Choose Nota</strong> if you want a fast native desktop application, local-first offline storage by default, out-of-the-box rich editing with LaTeX and diagrams, and flexible AI that starts with free on-device Apple Intelligence and scales to at-cost BYOK.</li>
   </ul>
 </article>
 

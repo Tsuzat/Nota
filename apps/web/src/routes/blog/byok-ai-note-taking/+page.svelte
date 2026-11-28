@@ -25,10 +25,10 @@ async function copyArticleLink() {
 </script>
 
 <svelte:head>
-  <title>Bring Your Own Key (BYOK): The Case for At-Cost AI | Nota Blog</title>
+  <title>BYOK & Free On-Device AI: The Case for At-Cost AI | Nota Blog</title>
   <meta
     name="description"
-    content="Why recurring $10/month AI subscription markups are unnecessary, and how connecting direct API keys provides private AI at wholesale token cost."
+    content="Why recurring AI subscription markups are unnecessary: connect direct API keys at wholesale token cost, or use free on-device Apple Intelligence on macOS."
   />
 </svelte:head>
 
@@ -38,15 +38,15 @@ async function copyArticleLink() {
     <span>•</span>
     <time>July 15, 2026</time>
     <span>•</span>
-    <span>5 min read</span>
+    <span>6 min read</span>
   </div>
 
   <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
-    Bring Your Own Key (BYOK): The Case for At-Cost AI Note-Taking
+    Bring Your Own Key (BYOK) & Free On-Device AI: The Case for At-Cost Note-Taking
   </h1>
 
   <p class="text-lg text-muted-foreground leading-relaxed">
-    Why note apps shouldn't charge $120 a year extra for simple AI summaries, and how direct API connections keep writing private and affordable.
+    Why note apps shouldn't charge $120 a year extra for simple AI summaries, and how direct API connections and free Apple Intelligence on your Mac keep writing private and affordable.
   </p>
 
   <div class="flex items-center justify-between border-y py-3 text-xs text-muted-foreground">
@@ -65,7 +65,7 @@ async function copyArticleLink() {
 
 <article class="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-foreground/90 leading-relaxed">
   <p>
-    The integration of Large Language Models into text editors has transformed personal productivity. From generating document outlines to synthesizing meeting action items, AI assistance is quickly becoming standard. However, the commercial pricing strategy chosen by mainstream SaaS suites has created significant user frustration: the recurring AI subscription tax.
+    The integration of Large Language Models into text editors has transformed personal productivity. From generating document outlines to synthesizing meeting action items, AI assistance is quickly becoming standard. However, the commercial pricing strategy chosen by mainstream SaaS suites has created significant user frustration: the recurring AI subscription tax. Nota takes a different approach, giving you <strong>on-device Apple Intelligence for free</strong> alongside optional BYOK and hosted credits.
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
@@ -77,7 +77,7 @@ async function copyArticleLink() {
   </p>
 
   <!-- Cost Comparison Cards -->
-  <div class="grid gap-4 sm:grid-cols-2 my-6">
+  <div class="grid gap-4 sm:grid-cols-3 my-6">
     <Card.Root class="p-5">
       <div class="text-xs text-muted-foreground font-medium">SaaS Add-on Model</div>
       <div class="text-2xl font-bold text-foreground mt-1">$120 – $180 / yr</div>
@@ -88,6 +88,12 @@ async function copyArticleLink() {
       <div class="text-xs text-muted-foreground font-medium">Nota BYOK Model</div>
       <div class="text-2xl font-bold text-foreground mt-1">~$3 – $5 / yr</div>
       <div class="text-xs text-muted-foreground mt-1">Pay direct provider token costs for actual usage.</div>
+    </Card.Root>
+
+    <Card.Root class="p-5 border-emerald-500/30 bg-emerald-500/5">
+      <div class="text-xs text-muted-foreground font-medium">Apple Intelligence</div>
+      <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">$0 / yr</div>
+      <div class="text-xs text-muted-foreground mt-1">Free on-device AI on supported Apple Silicon Macs.</div>
     </Card.Root>
   </div>
 
@@ -100,17 +106,37 @@ async function copyArticleLink() {
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
+    The Zero-Cost Option: Apple Intelligence
+  </h2>
+
+  <p>
+    On supported Apple Silicon Macs with Apple Intelligence enabled, Nota can call Apple's <strong>Foundation Models</strong> directly. There is no API key, no account credit, and no subscription—the on-device model is free to use. Your prompts and note content are processed locally on your Mac, so AI assistance works even without a network connection.
+  </p>
+
+  <p>
+    For longer documents that need more context, Nota can optionally route requests to Apple's <strong>Private Cloud Compute</strong>, which runs on Apple Silicon servers with end-to-end encrypted requests. If Private Cloud Compute is unavailable, Nota falls back to the on-device model automatically.
+  </p>
+
+  <div class="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-5 my-6">
+    <div class="font-semibold text-foreground text-sm">Free, private, and built into macOS</div>
+    <div class="text-xs text-muted-foreground mt-1 leading-relaxed">
+      Apple Intelligence requires a supported Apple Silicon Mac with Apple Intelligence turned on. No Nota account, API key, or credit balance is needed for on-device inference.
+    </div>
+  </div>
+
+  <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
     Key Advantages
   </h2>
 
   <ul class="space-y-2 list-disc pl-5">
+    <li><strong>Free on-device AI:</strong> Use Apple Intelligence locally on macOS with no keys, no subscription, and no token billing.</li>
     <li><strong>At-Cost Token Pricing:</strong> Pay exact per-token rates directly to model providers with zero intermediary markup.</li>
     <li><strong>Data Privacy:</strong> Note contents travel directly from your local secure storage to the AI provider under enterprise API privacy terms.</li>
     <li><strong>Model Choice:</strong> Switch seamlessly between Anthropic Claude for long-form drafting and OpenAI for structured transformations.</li>
   </ul>
 
   <p>
-    For users who prefer an out-of-the-box experience without managing developer API keys, Nota Pro also includes bundled server-side credits.
+    If you'd rather not manage developer API keys, Nota also runs Apple Intelligence on-device for free on supported Macs, and Nota Pro includes bundled server-side credits for hosted inference.
   </p>
 </article>
 
@@ -118,8 +144,8 @@ async function copyArticleLink() {
 
 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-lg border bg-muted/20">
   <div class="space-y-1 text-center sm:text-left">
-    <div class="font-semibold text-foreground">Write with your own AI keys</div>
-    <div class="text-xs text-muted-foreground">Available on the Nota Desktop App.</div>
+    <div class="font-semibold text-foreground">Write with private, at-cost AI</div>
+    <div class="text-xs text-muted-foreground">Free on-device Apple Intelligence and BYOK, available on the Nota Desktop App.</div>
   </div>
   <Button href={resolve("/#pricing")}>
     Try Nota Free
