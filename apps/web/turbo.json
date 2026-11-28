@@ -1,0 +1,21 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build", "gen"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": [".svelte-kit/**"],
+			"env": [
+				"PUBLIC_SERVER_URL",
+				"PUBLIC_NOTA_APP_URL",
+				"PUBLIC_NOTA_URL",
+				"PUBLIC_TURNSILE_SITE_KEY",
+				"GITHUB_API_TOKEN",
+				"SKIP_ENV_VALIDATION"
+			]
+		},
+		"gen": {
+			"outputs": ["worker-configuration.d.ts"]
+		}
+	}
+}
