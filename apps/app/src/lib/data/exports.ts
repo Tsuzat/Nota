@@ -55,6 +55,9 @@ export async function exportPDF(name: string, content: string): Promise<void> {
 				errorMessage = "PDF export requires a Pro plan";
 			else if (response.status === 413)
 				errorMessage = "Note is too large to export";
+			else if (response.status === 504)
+				errorMessage =
+					"PDF generation took too long. Please try again with a smaller note.";
 			else if (response.status >= 500)
 				errorMessage = "PDF service is temporarily unavailable";
 		}
